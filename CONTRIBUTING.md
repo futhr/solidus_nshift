@@ -37,8 +37,9 @@ Use focused Conventional Commits. Avoid speculative abstractions, compatibility 
 ## PostgreSQL 18.7 and local validation
 
 The PostgreSQL baseline is 18.7 with `pg` 1.7.0 or later in the 1.7 series.
-Build the source gem against PostgreSQL 18.7/libpq 18.7. On Debian 12 or Ubuntu
-24.04, `bin/setup-postgresql-client` installs the pinned PGDG client. On macOS,
+Build the source gem against a maintained libpq. On Debian 12 or Ubuntu
+24.04, `bin/setup-postgresql-client` installs the pinned PostgreSQL 18.7 client
+tools and uses the current PGDG libpq for the source build. On macOS,
 use `brew install postgresql@18` and set `BUNDLE_BUILD__PG` to
 `--with-pg-config=$(brew --prefix postgresql@18)/bin/pg_config`.
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# The pg source gem links against this exact maintained libpq, not a bundled old client.
+# Pin the client tools to the server's test version. Use the maintained libpq
+# packages from APT so provisioning also works on runners with newer libpq.
 . /etc/os-release
 case "$ID:$VERSION_ID" in
   ubuntu:24.04) package_version=18.7-1.pgdg24.04+2 ;;
@@ -16,5 +17,6 @@ printf '%s  %s\n' 0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e
 sudo install -m 0644 "$key_file" /usr/share/keyrings/postgresql.asc
 printf 'deb [signed-by=/usr/share/keyrings/postgresql.asc] https://apt.postgresql.org/pub/repos/apt %s-pgdg main\n' "$VERSION_CODENAME" | sudo tee /etc/apt/sources.list.d/pgdg.list
 sudo apt-get update
-sudo apt-get install -y "libpq5=$package_version" "libpq-dev=$package_version" "postgresql-client-18=$package_version"
+sudo apt-get install -y libpq5 libpq-dev "postgresql-client-18=$package_version"
 /usr/lib/postgresql/18/bin/psql --version
+/usr/bin/pg_config --version
