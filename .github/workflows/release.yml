@@ -49,6 +49,6 @@ jobs:
           BUNDLE_GEMFILE=gemfiles/runtime_audit.gemfile bundle lock
           gem install bundler-audit --no-document
           ruby -e 'exec File.join(Gem.bindir, "bundle-audit"), *ARGV' -- check --gemfile-lock gemfiles/runtime_audit.gemfile.lock --update
-      - uses: rubygems/release-gem@7f9650160c1a4e7989fdc9855807bdbd421d8b6b # v1.4.1
+      - uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
         with:
           attestations: true
