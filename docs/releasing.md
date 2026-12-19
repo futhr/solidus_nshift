@@ -17,7 +17,7 @@ bundle-audit check --gemfile-lock gemfiles/runtime_audit.gemfile.lock --update
 
 `check_package` verifies the archive, version, license, MFA metadata, required code and migrations, and unexpected files. It prints a SHA256 checksum. Inspect the packaged documentation as well as the source checkout. Keep the version unchanged while rehearsing an unpublished release.
 
-Run the CI matrix and the [nShift test-account checklist](sandbox-certification.md) before claiming production readiness. The development-only Puma audit limitation is recorded in [SECURITY.md](../SECURITY.md).
+Run the CI matrix and the [nShift test-account checklist](sandbox-certification.md) before claiming production readiness. Check both dependency audits described in [SECURITY.md](../SECURITY.md).
 
 ## Publisher and GitHub settings
 

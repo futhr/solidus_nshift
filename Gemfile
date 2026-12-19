@@ -25,4 +25,17 @@ end
 
 gem "csv" if RUBY_VERSION >= "3.4"
 
+gem "image_processing", ">= 2.0.3", "< 3"
+
+group :development, :test do
+  gem "database_cleaner-active_record", "~> 2.0"
+  gem "factory_bot_rails", "~> 6.0"
+  gem "ffaker", "~> 2.13"
+  gem "puma", "~> 8.1", ">= 8.1.2"
+  gem "rspec-rails", ">= 6", "< 9"
+  gem "rspec_junit_formatter", "~> 0.6"
+  gem "simplecov", "~> 0.22"
+  gem "standard", "~> 1.57"
+end
+
 gemspec

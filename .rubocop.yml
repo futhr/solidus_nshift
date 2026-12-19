@@ -1,5 +1,8 @@
+require:
+  - standard
+
 inherit_gem:
-  solidus_dev_support: .rubocop.yml
+  standard: config/base.yml
 
 AllCops:
   TargetRubyVersion: 3.2

@@ -16,7 +16,13 @@ if ENV["COVERAGE"] == "true"
   end
 end
 
-require "solidus_dev_support/rspec/spec_helper"
+RSpec.configure do |config|
+  config.order = :random
+  config.raise_errors_for_deprecations!
+  config.filter_run_when_matching :focus unless ENV["CI"]
+  config.example_status_persistence_file_path = "./spec/examples.txt"
+end
+
 require "webmock/rspec"
 
 WebMock.disable_net_connect!

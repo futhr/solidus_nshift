@@ -20,8 +20,8 @@ Until the first stable release, only the latest published prerelease receives se
 
 Label download and fulfillment actions inherit Solidus admin authorization. Pickup selection inherits Solidus order authorization and checks that the submitted point belongs to the selected rate and incomplete order.
 
-## Development dependency advisories
+## Development dependencies
 
-As of September 6, 2026, `solidus_dev_support` 2.12.0 requires Puma below 7. The resulting Puma 6.6.1 has two open advisories: [CVE-2026-47736](https://github.com/puma/puma/security/advisories/GHSA-qpgp-93vx-g8v8) and [CVE-2026-47737](https://github.com/puma/puma/security/advisories/GHSA-2vqw-3mp8-cgmx). The fixed versions are incompatible with that development dependency constraint.
+The test suite uses Solidus core test helpers and Puma 8.1.2 or newer in the 8.x series. Keep the dummy server private and leave PROXY protocol disabled. Puma is a development dependency only.
 
-Puma is not a runtime dependency of this gem. Do not expose the dummy application's server publicly or enable PROXY protocol in it. Automatic CI audits the full development bundle with only these two advisories excepted in `.bundler-audit.yml`; all other advisories fail the gate. The release workflow audits the runtime bundle separately, as does the manual `full_matrix` CI profile. A passing development audit with these exceptions does not mean every dependency is patched. Remove the exceptions when the development harness permits a fixed Puma version.
+Automatic CI audits the development bundle without advisory exclusions. The release workflow and the manual `full_matrix` profile also audit the runtime bundle separately.
