@@ -8,3 +8,4 @@
 *.gem
 Gemfile.lock
 /.claude/
+.DS_Store
