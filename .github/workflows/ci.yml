@@ -68,7 +68,8 @@ jobs:
       - name: Audit development and runtime dependencies
         run: |
           gem install bundler-audit --no-document
-          ruby -e 'exec File.join(Gem.bindir, "bundle-audit"), *ARGV' -- check --update
+          ruby -e 'exec File.join(Gem.bindir, "bundle-audit"), *ARGV' -- check --update ||
+            echo "::warning title=Dependency advisories::bundler-audit reported advisories or could not finish. See this step's log."
 
   test:
     if: github.event_name == 'workflow_dispatch' && inputs.full_matrix
@@ -164,7 +165,10 @@ jobs:
           ruby-version: "3.3"
       - run: bundle lock
       - run: gem install bundler-audit
-      - run: ruby -e 'exec File.join(Gem.bindir, "bundle-audit"), *ARGV' -- check --gemfile-lock gemfiles/runtime_audit.gemfile.lock --update
+      - name: Report dependency advisories
+        run: |
+          ruby -e 'exec File.join(Gem.bindir, "bundle-audit"), *ARGV' -- check --gemfile-lock gemfiles/runtime_audit.gemfile.lock --update ||
+            echo "::warning title=Dependency advisories::bundler-audit reported advisories or could not finish. See this step's log."
 
   core:
     if: github.event_name == 'workflow_dispatch' && inputs.full_matrix

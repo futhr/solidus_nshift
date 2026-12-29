@@ -24,4 +24,4 @@ Label download and fulfillment actions inherit Solidus admin authorization. Pick
 
 The test suite uses Solidus core test helpers and Puma 8.1.2 or newer in the 8.x series. Keep the dummy server private and leave PROXY protocol disabled. Puma is a development dependency only.
 
-Automatic CI audits the development bundle without advisory exclusions. The release workflow and the manual `full_matrix` profile also audit the runtime bundle separately.
+Automatic CI audits the development bundle without advisory exclusions. The release workflow and the manual `full_matrix` profile also audit the runtime bundle separately. CI reports advisories as warnings; the release workflow stops on them.
