@@ -19,6 +19,38 @@ RSpec.describe SolidusNshift::ReconcileBooking do
     allow(data[:connection]).to receive(:delivery_client).and_return(delivery_client)
   end
 
+  it "keeps one shipment through an empty lookup, a lost cancel reply and stale history" do
+    fulfillment = SolidusNshift::BookingService.new(shipment: data[:shipment]).call
+    reference = fulfillment.merchant_reference
+    canceled = nshift_fixture_json("shipments/booked_single_parcel.json").first.merge("status" => "CANCELED")
+    history = SolidusNshift::Delivery::Shipment.from_hash(canceled)
+    allow(delivery_client).to receive(:find_shipment).with(reference:)
+      .and_return(nil, provider_shipment, provider_shipment, history)
+    allow(delivery_client).to receive(:cancel_shipment)
+      .and_raise(SolidusNshift::TimeoutUnknownOutcome, "cancel reply lost")
+
+    described_class.new(fulfillment:).call
+    expect(fulfillment.state).to eq("reconciliation_pending")
+    SolidusNshift::CancelFulfillment.new(fulfillment:).call
+    expect(fulfillment.last_error_class).to eq("SolidusNshift::ValidationError")
+    expect(delivery_client).not_to have_received(:cancel_shipment)
+    SolidusNshift::BookingService.new(shipment: data[:shipment]).call
+    described_class.new(fulfillment:).call
+    expect(fulfillment).to have_attributes(state: "booked", provider_shipment_id: provider_shipment.id)
+
+    SolidusNshift::CancelFulfillment.new(fulfillment:).call
+    described_class.new(fulfillment:).call
+    expect(fulfillment.state).to eq("reconciliation_pending")
+    expect(fulfillment.latest_operation("delivery_cancel").status).to eq("unknown")
+    described_class.new(fulfillment:).call
+    SolidusNshift::BookingService.new(shipment: data[:shipment]).call
+    expect(fulfillment.reload).to have_attributes(state: "canceled", provider_shipment_id: provider_shipment.id)
+    expect(fulfillment.latest_operation("delivery_cancel").status).to eq("succeeded")
+    expect(delivery_client).to have_received(:create_shipment).once
+    expect(delivery_client).to have_received(:cancel_shipment).once
+    expect(delivery_client).to have_received(:find_shipment).with(reference:).exactly(4).times
+  end
+
   it "adopts a found Delivery shipment without creating another one" do
     fulfillment = SolidusNshift::BookingService.new(shipment: data[:shipment]).call
     allow(delivery_client).to receive(:find_shipment)
