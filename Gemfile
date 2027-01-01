@@ -34,7 +34,7 @@ group :development, :test do
   gem "puma", "~> 8.1", ">= 8.1.2"
   gem "rspec-rails", ">= 6", "< 9"
   gem "rspec_junit_formatter", "~> 0.6"
-  gem "simplecov", "~> 0.22"
+  gem "simplecov", "~> 1.2"
   gem "standard", "~> 1.57"
 end
 
